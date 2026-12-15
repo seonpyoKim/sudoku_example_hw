@@ -72,3 +72,22 @@ def test_custom_board_input_and_extreme_preset_visualization(qapp: QApplication)
     # Should refuse to solve conflicting board
     assert not window.board_widget.board.is_complete()
     window.close()
+
+
+def test_app_icon_and_self_test_mode(qapp: QApplication, tmp_path) -> None:
+    from main import main as app_main
+    from sudoku_app.ui.icon import create_app_icon, save_multi_size_ico
+
+    icon = create_app_icon()
+    assert not icon.isNull()
+
+    ico_path = save_multi_size_ico(tmp_path / "sudoku.ico")
+    raw = ico_path.read_bytes()
+    # ICO magic header: reserved=0 (2B), type=1 (2B), image_count=5 (2B)
+    assert raw[:6] == b"\x00\x00\x01\x00\x05\x00"
+
+    out_txt = tmp_path / "selftest.txt"
+    rc = app_main(["--self-test", "--self-test-out", str(out_txt)])
+    assert rc == 0
+    assert out_txt.read_text(encoding="utf-8").startswith("PASS")
+
