@@ -38,6 +38,20 @@ $env:QT_QPA_PLATFORM="offscreen"
 conda run -n sudoku pytest -v
 ```
 
+### 4. 무설치 단일 실행 파일 (`SudokuVisualizer.exe`) 빌드 및 배포
+
+Python이나 Conda가 설치되지 않은 일반 Windows 10/11(64-bit) 사용자에게 전달할 **단일 `.exe` 파일**을 원클릭으로 생성합니다:
+
+```powershell
+conda activate sudoku
+pip install -r requirements-build.txt
+powershell -ExecutionPolicy Bypass -File .\scripts\build_exe.ps1
+```
+
+- 빌드가 완료되면 **`dist\SudokuVisualizer.exe`** 파일 하나가 생성되며, 자동으로 Python/Conda가 제거된 격리 환경(`Clean-PATH`)에서 자가 진단(`--self-test`) 검증까지 수행합니다.
+- **배포 방법**: 생성된 `dist\SudokuVisualizer.exe` 파일 **단 하나만** 메신저·이메일·클라우드 드라이브·USB 등으로 전달하면 받는 사람은 별도 설치 없이 더블클릭만으로 실행할 수 있습니다.
+- *(참고)* 개인 배포용 실행 파일 특성상 다른 PC에서 최초 실행 시 Windows의 *SmartScreen("Windows의 PC 보호")* 안내가 뜰 수 있으며, 이 경우 **[추가 정보] → [실행]** 을 누르면 정상 기동됩니다.
+
 ## 프로젝트 구조
 
 ```text

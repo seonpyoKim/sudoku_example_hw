@@ -27,7 +27,7 @@ Follow these steps in order whenever committing a completed unit of work:
 1. Create the commit using Conventional Commits format:
    `<type>(<scope>): <imperative summary>`
    - Allowed `<type>`: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`
-   - Allowed `<scope>`: `init`, `board`, `solver`, `generator`, `ui`, `tests`, `workflow`
+   - Allowed `<scope>`: `init`, `board`, `solver`, `generator`, `ui`, `tests`, `workflow`, `build`
 2. Include a concise body summarizing key components added or changed when helpful.
 
 ## 5. Post-Commit Check
